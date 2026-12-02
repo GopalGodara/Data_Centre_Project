@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: carbon-placement-demo
+  namespace: default
+  annotations:
+    carbon-aware.io/contract-version: "1"
+    carbon-aware.io/class: "batch"
+    carbon-aware.io/source-site: "IN-NE"
+    carbon-aware.io/data-site: "IN-NE"
+    carbon-aware.io/data-size-bytes: "1048576"
+    carbon-aware.io/network-demand-mbps: "5"
+    carbon-aware.io/latency-budget-ms: "1000"
+    carbon-aware.io/deadline-seconds: "1800"
+    carbon-aware.io/max-wait-seconds: "120"
+spec:
+  schedulerName: carbon-aware-scheduler
+  containers:
+    - name: busybox
+      image: busybox
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+  restartPolicy: Never

@@ -1,0 +1,93 @@
+SCHEDULER BACKGROUND MAINTENANCE — REGRESSION EVIDENCE
+
+Compilation:
+python -m py_compile Serving/scheduler_main.py tests/test_scheduler_maintenance.py
+Result: PASS
+
+Focused tests:
+python -m pytest -q tests/test_scheduler_maintenance.py
+Result: 2 passed
+
+Full active test suite:
+python -m pytest -q INFRA/Monitoring/tests INFRA/Network/tests INFRA/Simulation/tests integration/tests tests
+Result: 102 passed, 1 warning
+
+Warning:
+urllib3 v2 reports that the Python SSL module uses LibreSSL.
+No test failures.
+
+Implementation verified:
+- Health refresh runs in a background maintenance worker.
+- Periodic Pending-Pod reconciliation runs in that worker.
+- Pending-Pod processing remains in its separate serial worker.
+- The watch loop queues Pending-Pod events instead of performing
+  health refresh or periodic reconciliation synchronously.
+
+Measurement boundary:
+These tests verify code structure and behaviour. They do not establish
+an end-to-end scheduling latency improvement under live cluster load.
+
+LIVE MINIKUBE RUNTIME CHECK
+
+Startup:
+- Redis connected.
+- TCN Health Monitor loaded.
+- CQL-initialised 11-state/4-action policy loaded.
+- Serial Pending-Pod worker started.
+- Background health and reconciliation worker started.
+
+Observed maintenance operations:
+- Node-health refresh completed in 0.21 seconds.
+- Initial Pending-Pod reconciliation completed in 0.12 seconds.
+- Subsequent reconciliations completed in 0.19 and 0.34 seconds.
+- All three reconciliation scans found zero Pending Pods.
+- Scheduler watch loop remained active during the checks.
+- Ctrl+C produced a clean scheduler shutdown.
+
+Scope:
+Live runtime verification on the local three-node Minikube cluster.
+No workload placement or end-to-end latency improvement was measured.
+
+FINAL BACKGROUND MAINTENANCE REGRESSION
+=======================================
+Wed Dec  2 01:20:57 IST 2026
+........................................................................ [ 69%]
+...............................                                          [100%]
+=============================== warnings summary ===============================
+environment/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/gopalgodara/Data_Centre_Project/environment/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+103 passed, 1 warning in 2.53s
+
+PYTHON COMPILE
+Compile passed.
+
+DIFF CHECK
+Diff check passed.
+
+FINAL REGRESSION STATUS
+=======================
+Active regression suite: 103 passed.
+Python compilation: passed.
+Git diff whitespace check: passed.
+
+Additional regression coverage:
+- Watch loop starts the serial Pending-Pod worker and maintenance worker.
+- Watch stream uses KUBERNETES_WATCH_TIMEOUT.
+- Background reconciliation uses KUBERNETES_API_TIMEOUT.
+- Quarantine state reads and writes are protected by a shared lock.
+
+Interpretation:
+Background health refresh and reconciliation were verified on the local
+Minikube cluster. No end-to-end scheduling latency improvement was measured.
+
+FINAL QUARANTINE SYNCHRONIZATION REGRESSION
+===========================================
+Active regression suite: 104 passed.
+Python compilation: passed.
+Git diff whitespace check: passed.
+Health-refresh quarantine-lock usage: tested.
+Last-eligible-worker quarantine protection: tested.
+refresh_node_health docstring placement: corrected.

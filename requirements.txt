@@ -1,0 +1,12 @@
+numpy
+torch
+redis
+kubernetes
+matplotlib
+pandas
+psycopg[binary]
+pytest
+requests
+scikit-learn
+urllib3
+gymnasium

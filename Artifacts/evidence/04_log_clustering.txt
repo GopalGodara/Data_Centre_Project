@@ -1,0 +1,16 @@
+
+Per-zone mean CI (gCO2/kWh) and assigned meta-zone:
+  IN-NE    mean=  338.6  -> GREEN
+  IN-SO    mean=  452.7  -> GREEN
+  IN-NO    mean=  477.3  -> GREEN
+  IN-WE    mean=  598.3  -> BROWN
+  IN-EA    mean=  682.7  -> BROWN
+
+[sanity] silhouette=0.532  (>=0.20 = the 2-way split is meaningful; near 0 = zones are too similar, contrast will be weak)
+
+----- COPY THESE THREE LINES INTO CONTRACT.md §2 -----
+GREEN = ['IN-NE', 'IN-NO', 'IN-SO']
+BROWN = ['IN-EA', 'IN-WE']
+CONTRAST = 217.6 gCO2/kWh
+------------------------------------------------------
+

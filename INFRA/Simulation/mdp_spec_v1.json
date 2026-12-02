@@ -1,0 +1,269 @@
+{
+  "specification": "carbon_health_network_placement_mdp",
+  "version": "1.0.0",
+  "status": "RESEARCH_BASELINE_PENDING_VALIDATION",
+  "provenance": "RESEARCH_SPECIFICATION",
+  "state": {
+    "dimension": 11,
+    "dtype": "float32",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "feature_order": [
+      "carbon_green_current",
+      "carbon_brown_current",
+      "carbon_green_forecast",
+      "carbon_brown_forecast",
+      "network_green_cost",
+      "network_brown_cost",
+      "queue_norm",
+      "cpu_headroom",
+      "memory_headroom",
+      "health_score",
+      "deadline_slack"
+    ],
+    "features": {
+      "carbon_green_current": {
+        "formula": "clip(current_green_gco2_per_kwh / 1000, 0, 1)",
+        "source": "GREEN group mean derived from per-site carbon values in carbon_site_values"
+      },
+      "carbon_brown_current": {
+        "formula": "clip(current_brown_gco2_per_kwh / 1000, 0, 1)",
+        "source": "BROWN group mean derived from per-site carbon values in carbon_site_values"
+      },
+      "carbon_green_forecast": {
+        "formula": "clip(forecast_green_gco2_per_kwh / 1000, 0, 1)",
+        "source": "causal GREEN forecast available at decision time"
+      },
+      "carbon_brown_forecast": {
+        "formula": "clip(forecast_brown_gco2_per_kwh / 1000, 0, 1)",
+        "source": "causal BROWN forecast available at decision time"
+      },
+      "network_green_cost": {
+        "formula": "min(feasible GREEN destination transfer_seconds / latency_budget_seconds), or 1.0 if none",
+        "feasibility": "Destination must pass network-demand, latency, health and resource checks.",
+        "source": "Minimum feasible transfer time from workload data_site to a GREEN destination, divided by latency_budget_seconds"
+      },
+      "network_brown_cost": {
+        "formula": "min(feasible BROWN destination transfer_seconds / latency_budget_seconds), or 1.0 if none",
+        "feasibility": "Destination must pass network-demand, latency, health and resource checks.",
+        "source": "Minimum feasible transfer time from workload data_site to a BROWN destination, divided by latency_budget_seconds"
+      },
+      "queue_norm": {
+        "formula": "clip(waiting_queue_length / 100, 0, 1)"
+      },
+      "cpu_headroom": {
+        "formula": "maximum available_cpu / allocatable_cpu across valid health-admitted workers, clipped to [0, 1]",
+        "note": "Calculated before incoming-workload fit filtering. Resource fit remains a separate hard constraint."
+      },
+      "memory_headroom": {
+        "formula": "maximum available_memory / allocatable_memory across valid health-admitted workers, clipped to [0, 1]",
+        "note": "Calculated before incoming-workload fit filtering. Resource fit remains a separate hard constraint."
+      },
+      "health_score": {
+        "formula": "mean valid worker health score across telemetry-valid candidate workers before health-threshold exclusion",
+        "missing": "0.0 when no valid health observations exist; all placement actions are then masked.",
+        "source": "Mean valid health scores across telemetry-valid candidate workers before applying the health-admission threshold"
+      },
+      "deadline_slack": {
+        "formula": "clip(remaining_deadline_seconds / original_deadline_seconds, 0, 1)"
+      }
+    },
+    "normalization": {
+      "carbon_reference_gco2_per_kwh": 1000.0,
+      "queue_reference_workloads": 100,
+      "network_reference": "workload latency budget in seconds",
+      "deadline_reference": "original workload deadline in seconds",
+      "all_features_finite": true,
+      "no_nan_or_infinity": true
+    },
+    "missing_data": {
+      "carbon_current": "Fail closed: mask all placement actions if current carbon is missing, invalid or stale.",
+      "carbon_forecast": "Fail closed: mask all placement actions if forecast is missing, invalid or stale. Persistence is permitted only as an explicitly labelled forecast baseline.",
+      "network": "A destination with missing, invalid or stale link data is infeasible. Same-site placement requires no inter-site link.",
+      "worker_health": "Unknown or stale health is ineligible for placement.",
+      "worker_capacity": "Unknown, invalid or stale allocatable/available capacity is ineligible.",
+      "queue": "Missing queue observation invalidates the decision state.",
+      "state_vector": "Never substitute NaN, infinity or optimistic values."
+    },
+    "freshness": {
+      "network_snapshot_max_age_seconds": 600,
+      "carbon_max_age_seconds": null,
+      "worker_telemetry_max_age_seconds": null,
+      "required_configuration": "Deployment must supply positive carbon and worker-telemetry freshness limits. No unverified defaults are assumed."
+    }
+  },
+  "actions": {
+    "dimension": 4,
+    "indices": {
+      "0": "PLACE_GREEN",
+      "1": "PLACE_BROWN",
+      "2": "DEFER",
+      "3": "NETWORK_FIRST"
+    },
+    "semantics": {
+      "PLACE_GREEN": "Choose only among fully feasible GREEN destinations.",
+      "PLACE_BROWN": "Choose only among fully feasible BROWN destinations.",
+      "DEFER": "Wait for a bounded interval and reconsider, subject to remaining maximum-wait and deadline budgets.",
+      "NETWORK_FIRST": "Choose the fully feasible destination with the lowest estimated data-transfer time across both carbon groups."
+    },
+    "selection_tiebreaks": {
+      "PLACE_GREEN": "Lowest current carbon intensity, then lowest transfer time, then lexical site ID.",
+      "PLACE_BROWN": "Lowest current carbon intensity, then lowest transfer time, then lexical site ID.",
+      "NETWORK_FIRST": "Lowest transfer time, then lowest current carbon intensity, then lexical site ID.",
+      "worker": "Deterministic best-fit residual-capacity score, then lexical worker name."
+    },
+    "no_implicit_cross_group_fallback": true,
+    "migration_action": false
+  },
+  "feasibility": {
+    "required_checks": [
+      "valid_workload_contract",
+      "valid_current_carbon",
+      "valid_forecast",
+      "fresh_worker_telemetry",
+      "health_admission",
+      "valid_worker_profile",
+      "cpu_request_fits_available_capacity",
+      "memory_request_fits_available_capacity",
+      "valid_network_snapshot_for_remote_destination",
+      "network_demand_mbps_not_greater_than_effective_bandwidth_mbps",
+      "estimated_transfer_time_not_greater_than_latency_budget"
+    ],
+    "same_site": {
+      "inter_site_transfer_seconds": 0.0,
+      "inter_site_bandwidth_check": "not_applicable"
+    },
+    "action_mask": {
+      "PLACE_GREEN": "1 only if at least one fully feasible GREEN destination exists.",
+      "PLACE_BROWN": "1 only if at least one fully feasible BROWN destination exists.",
+      "DEFER": "1 only if remaining maximum-wait and deadline budgets are both positive.",
+      "NETWORK_FIRST": "1 only if at least one fully feasible destination exists.",
+      "invalid_observation": "All placement actions are masked. DEFER may remain available only when its time budgets and required queue state are valid.",
+      "terminal_no_action": "If no action is feasible and deferral is unavailable, terminate as a service failure; do not silently place."
+    }
+  },
+  "reward": {
+    "formula": "R_t = -(w_C*C_t + w_N*N_t + w_S*S_t + w_D*D_t)",
+    "baseline_weights": {
+      "carbon": 1.0,
+      "network": 1.0,
+      "service_failure": 1.0,
+      "deferral": 1.0
+    },
+    "weight_status": "Equal-weight experimental baseline; not claimed optimal.",
+    "components": {
+      "C_t": {
+        "formula": "selected_destination_site_current_carbon_gco2_per_kwh / 1000, clipped to [0, 1]",
+        "application": "Successful placement transitions only.",
+        "interpretation": "Selected-site carbon-intensity proxy, not measured workload emissions",
+        "source": "carbon_site_values at the decision-time replay index and the selected destination's site index"
+      },
+      "N_t": {
+        "formula": "estimated_transfer_seconds / latency_budget_seconds, clipped to [0, 1]",
+        "application": "Successful placement transitions only.",
+        "same_site": 0.0,
+        "interpretation": "Estimated transfer-time cost, not hop count.",
+        "source": "Estimated transfer time from validated_contract.data_site to the selected destination, using the direct-link network snapshot"
+      },
+      "S_t": {
+        "formula": "1.0 on terminal service failure; otherwise 0.0",
+        "terminal_failure_conditions": [
+          "Workload reaches its deadline without successful placement.",
+          "Maximum permitted wait is exhausted without successful placement.",
+          "No feasible action remains and placement cannot proceed."
+        ],
+        "interpretation": "Binary service-failure penalty. Count once per workload, on its terminal transition."
+      },
+      "D_t": {
+        "formula": "incremental_wait_seconds / maximum_wait_seconds",
+        "bounds": "[0, 1] over the complete workload episode",
+        "zero_maximum_wait": "Deferral is unavailable; D_t is zero if no waiting occurs.",
+        "interpretation": "Incremental bounded waiting cost, not cumulative waiting charged repeatedly."
+      }
+    },
+    "accounting": {
+      "carbon_and_network": "Charged on successful placement only.",
+      "service_failure": "Charged once on terminal failure only.",
+      "deferral": "Charge only the newly incurred waiting interval.",
+      "locality": "Record local versus remote placement separately for analysis; do not double-count it as network cost.",
+      "no_physical_emissions_claim": true
+    },
+    "evaluation": [
+      "Compare against carbon-only and non-RL baselines.",
+      "Report carbon, transfer time, service failures, deadline misses and waiting separately.",
+      "Perform reward-weight sensitivity analysis.",
+      "Use held-out scenarios and multiple random seeds."
+    ]
+  },
+  "episode": {
+    "arrival_time": "Workload arrival timestamp.",
+    "deadline": "arrival_time + deadline_seconds.",
+    "maximum_wait": "Independent upper bound on total time spent deferred.",
+    "defer": "Advance simulated time by no more than the configured retry interval, remaining maximum wait or remaining deadline.",
+    "deadline_precision": "Enforce exact timestamps; do not round deadline expiry to the five-minute replay interval.",
+    "terminal_success": "Successful feasible placement.",
+    "terminal_failure": "Deadline reached, maximum wait exhausted without placement, or no valid action remains."
+  },
+  "training": {
+    "offline_algorithm": "Conservative Q-Learning (CQL)",
+    "online_algorithm": "Guarded DQN",
+    "state_dimension": 11,
+    "action_dimension": 4,
+    "required_dataset_metadata": [
+      "mdp_specification",
+      "mdp_version",
+      "state_feature_order",
+      "state_normalization",
+      "action_names",
+      "action_mask",
+      "reward_components",
+      "reward_weights",
+      "random_seed",
+      "data_provenance"
+    ],
+    "compatibility": "Simulator, offline dataset, CQL trainer, online DQN and live inference must use this exact state/action/reward contract.",
+    "legacy_data": "Existing 6-state/3-action transitions and the separate dashboard 11-state/4-action resource-management model are not compatible placement-policy datasets."
+  },
+  "limitations": [
+    "Five logical grid sites are not five physically measured data centres.",
+    "Network topology and transfer estimates are simulated.",
+    "Same-site locality does not establish same-server locality.",
+    "Synthetic worker health is not measured TCN health.",
+    "Current Kubernetes validation has only one eligible physical worker.",
+    "The workload contract does not yet implement complete Kubernetes init-container, pod-overhead, ephemeral-storage or GPU accounting.",
+    "Equal reward weights are a baseline pending sensitivity evaluation."
+  ],
+  "site_order": [
+    "IN-NE",
+    "IN-NO",
+    "IN-SO",
+    "IN-EA",
+    "IN-WE"
+  ],
+  "network_input": {
+    "scenario_array": "network_values",
+    "shape": [
+      288,
+      5,
+      5,
+      4
+    ],
+    "site_axis_order": "site_order",
+    "source_site_for_transfer": "validated_contract.data_site",
+    "destination_site": "candidate destination site",
+    "feature_columns": [
+      "latency_ms",
+      "nominal_bandwidth_mbps",
+      "utilization_fraction",
+      "packet_loss_fraction"
+    ],
+    "effective_bandwidth_mbps": "nominal_bandwidth_mbps * (1-utilization_fraction) * (1-packet_loss_fraction)",
+    "transfer_time_seconds": "latency_ms/1000 + 8*data_size_bytes/(effective_bandwidth_mbps*1000000)",
+    "network_demand_check": "network_demand_mbps <= effective_bandwidth_mbps",
+    "snapshot_max_age_seconds": 600,
+    "provenance": "SIMULATED",
+    "routing": "directed single-link only; no multi-hop routing"
+  }
+}

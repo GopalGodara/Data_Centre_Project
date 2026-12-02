@@ -1,0 +1,64 @@
+# Python environments
+.venv/
+venv/
+env/
+environment/.venv/
+**/.venv_backup/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
+~$*
+
+# Logs and temporary files
+*.log
+*.bak
+*.bak_*
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local measured/provider data - redistribution not assumed
+Data/*.csv
+Data/*.npz
+Data/tcn_evidence/
+
+# Measured carbon dataset duplicated in Results
+Results/02_PatchTST/carbon_train_measured_2025.csv
+
+# Local backups
+Serving/scheduler_main.py.pre_11x4_integration
+context till now.pdf
+
+# Superseded PatchTST experiments
+Artifacts/patchtst_green/
+Artifacts/patchtst_brown/
+Artifacts/patchtst_training_summary.json
+
+# Datasets derived from licensed measured carbon data
+INFRA/Workload/combined_scenario_v1.npz
+INFRA/Workload/measured_carbon_aligned_2025.npz
+INFRA/Workload/measured_carbon_aligned_2025_manifest.json
+INFRA/Workload/mdp_placement_transitions_v1.npz
+INFRA/Workload/mdp_placement_transitions_v2.npz
+INFRA/Workload/mdp_placement_transitions_v1_manifest.json
+INFRA/Workload/mdp_placement_transitions_v2_manifest.json
+
+INFRA/Workload/combined_scenario_v1_manifest.json

@@ -1,0 +1,28 @@
+{
+  "dataset": "synthetic_workloads_v1.jsonl",
+  "schema_version": "workload_trace_v1",
+  "contract_version": "1",
+  "record_count": 1000,
+  "random_seed": 42,
+  "horizon_seconds": 86400,
+  "provenance": "SIMULATED",
+  "class_counts": {
+    "latency": 494,
+    "batch": 506
+  },
+  "source_site_counts": {
+    "IN-NE": 204,
+    "IN-NO": 192,
+    "IN-SO": 195,
+    "IN-EA": 211,
+    "IN-WE": 198
+  },
+  "arrival_order": "sorted by arrival_offset_seconds",
+  "assumptions": [
+    "Workload arrivals, metadata, resource requests and payload sizes are synthetic.",
+    "CPU and memory values are Kubernetes request quantity strings.",
+    "Each generated workload has one regular application container.",
+    "No real workload traces or measured network demands are represented.",
+    "This file contains workload inputs, not RL state-action-reward transitions."
+  ]
+}

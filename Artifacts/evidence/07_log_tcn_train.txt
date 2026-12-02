@@ -1,0 +1,11 @@
+Dataset loaded successfully!
+Input shape: torch.Size([300, 2, 12])
+Target shape: torch.Size([300])
+Epoch 10/50, Loss: 0.0001
+Epoch 20/50, Loss: 0.0001
+Epoch 30/50, Loss: 0.0000
+Epoch 40/50, Loss: 0.0000
+Epoch 50/50, Loss: 0.0000
+
+Training completed!
+Saved model: /Users/gopalgodara/Data_Centre_Project/artifacts/tcn_health_model.pth

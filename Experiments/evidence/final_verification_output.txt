@@ -1,0 +1,33 @@
+===== PYTHON COMPILE =====
+
+===== FULL ACTIVE TEST SUITE =====
+........................................................................ [ 67%]
+...................................                                      [100%]
+=============================== warnings summary ===============================
+environment/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/gopalgodara/Data_Centre_Project/environment/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+107 passed, 1 warning in 6.07s
+
+===== DIFF VALIDATION =====
+
+===== WORKING TREE STATUS =====
+ M Experiments/benchmark_control_plane.py
+ M INFRA/Monitoring/tests/test_serving_kubernetes_timeouts.py
+ M INFRA/Monitoring/tests/test_serving_pending_retry.py
+ M Serving/scheduler_main.py
+?? Experiments/action_scaling_report_v2.md
+?? Experiments/action_scaling_report_v2.pdf
+?? Experiments/action_scaling_results_v2.csv
+?? Experiments/action_scaling_results_v2.json
+?? Experiments/action_scaling_results_v2.png
+?? Experiments/appendix_d_outcome.md
+?? Experiments/benchmark_action_scaling_v2.py
+?? Experiments/control_plane_benchmark_output.txt
+?? Experiments/control_plane_report.md
+?? Experiments/create_action_scaling_report_v2.py
+?? Experiments/evidence/
+?? tests/test_dqn_serving_safety.py
+?? tests/test_scheduler_maintenance.py

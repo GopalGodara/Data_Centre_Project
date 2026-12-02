@@ -1,0 +1,48 @@
+{
+  "dataset": "Data/carbon_train_measured_2025.csv",
+  "dataset_end": "2025-12-31 23:00:00+00:00",
+  "context_hours": 168,
+  "forecast_horizon_hours": 24,
+  "cluster_contrast_gco2_kwh": 216.8825432200985,
+  "results": {
+    "green": {
+      "cluster": "green",
+      "zones": [
+        "IN-NE",
+        "IN-NO",
+        "IN-SO"
+      ],
+      "train_windows": 5081,
+      "validation_windows": 913,
+      "test_windows": 1063,
+      "best_validation_mae_gco2_kwh": 14.48321533203125,
+      "test_mae_gco2_kwh": 10.239267349243164,
+      "test_rmse_gco2_kwh": 12.879166603088379,
+      "persistence_test_mae_gco2_kwh": 65.5313491821289,
+      "persistence_test_rmse_gco2_kwh": 81.96144104003906,
+      "beats_persistence_mae": true,
+      "checkpoint": "Artifacts/patchtst_measured_2025/patchtst_green/best_model.pt",
+      "test_period_start": "2025-11-07 06:00:00+00:00",
+      "test_period_end": "2025-12-31 23:00:00+00:00"
+    },
+    "brown": {
+      "cluster": "brown",
+      "zones": [
+        "IN-EA",
+        "IN-WE"
+      ],
+      "train_windows": 5083,
+      "validation_windows": 913,
+      "test_windows": 1065,
+      "best_validation_mae_gco2_kwh": 10.396414756774902,
+      "test_mae_gco2_kwh": 6.913696765899658,
+      "test_rmse_gco2_kwh": 8.525008201599121,
+      "persistence_test_mae_gco2_kwh": 36.2119140625,
+      "persistence_test_rmse_gco2_kwh": 47.789730072021484,
+      "beats_persistence_mae": true,
+      "checkpoint": "Artifacts/patchtst_measured_2025/patchtst_brown/best_model.pt",
+      "test_period_start": "2025-11-07 06:00:00+00:00",
+      "test_period_end": "2025-12-31 23:00:00+00:00"
+    }
+  }
+}

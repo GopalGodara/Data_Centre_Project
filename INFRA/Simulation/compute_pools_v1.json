@@ -1,0 +1,1050 @@
+{
+  "schema_version": "1",
+  "seed": 42,
+  "workers_per_site": 4,
+  "health_threshold": 0.7,
+  "health_threshold_status": "SIMULATION_ASSUMPTION",
+  "provenance": "SIMULATED",
+  "sites": {
+    "IN-NE": {
+      "carbon_group": "GREEN",
+      "provenance": "SIMULATED",
+      "workers": [
+        {
+          "name": "sim-in-ne-worker-1",
+          "site_id": "IN-NE",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "4",
+            "memory": "32Gi"
+          },
+          "available_cpu": "2522m",
+          "available_memory": "14455177667",
+          "resource_commitments": {
+            "cpu_cores": 1.4778,
+            "memory_gib": 18.5376
+          },
+          "window": {
+            "cpu": [
+              0.542581,
+              0.592632,
+              0.577089,
+              0.58757,
+              0.558301,
+              0.618937,
+              0.61538,
+              0.590469,
+              0.627611,
+              0.60452,
+              0.558082,
+              0.601064
+            ],
+            "ram": [
+              0.189127,
+              0.23506,
+              0.211851,
+              0.208477,
+              0.196076,
+              0.243662,
+              0.209236,
+              0.202391,
+              0.204295,
+              0.226407,
+              0.222235,
+              0.223417
+            ]
+          },
+          "health": 0.850542,
+          "health_admitted": true,
+          "profile_id": "worker-profile-1",
+          "site_profile_id": "IN-NE:worker-profile-1"
+        },
+        {
+          "name": "sim-in-ne-worker-2",
+          "site_id": "IN-NE",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "16",
+            "memory": "32Gi"
+          },
+          "available_cpu": "5860m",
+          "available_memory": "23608140583",
+          "resource_commitments": {
+            "cpu_cores": 10.1401,
+            "memory_gib": 10.0132
+          },
+          "window": {
+            "cpu": [
+              0.398836,
+              0.355334,
+              0.329916,
+              0.330465,
+              0.382093,
+              0.385336,
+              0.378332,
+              0.336029,
+              0.367447,
+              0.363406,
+              0.366976,
+              0.389822
+            ],
+            "ram": [
+              0.470192,
+              0.481575,
+              0.466292,
+              0.47183,
+              0.480385,
+              0.428173,
+              0.456611,
+              0.452843,
+              0.44863,
+              0.457724,
+              0.501976,
+              0.442957
+            ]
+          },
+          "health": 0.757282,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-NE:worker-profile-0"
+        },
+        {
+          "name": "sim-in-ne-worker-3",
+          "site_id": "IN-NE",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "16",
+            "memory": "16Gi"
+          },
+          "available_cpu": "7480m",
+          "available_memory": "9150699953",
+          "resource_commitments": {
+            "cpu_cores": 8.52,
+            "memory_gib": 7.4777
+          },
+          "window": {
+            "cpu": [
+              0.515273,
+              0.4753,
+              0.471323,
+              0.517535,
+              0.48081,
+              0.442857,
+              0.447841,
+              0.455325,
+              0.504906,
+              0.49249,
+              0.511673,
+              0.472552
+            ],
+            "ram": [
+              0.528632,
+              0.540309,
+              0.516935,
+              0.536088,
+              0.508121,
+              0.515592,
+              0.515125,
+              0.494773,
+              0.536843,
+              0.512934,
+              0.524981,
+              0.536687
+            ]
+          },
+          "health": 0.856381,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-NE:worker-profile-0"
+        },
+        {
+          "name": "sim-in-ne-worker-4",
+          "site_id": "IN-NE",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "16Gi"
+          },
+          "available_cpu": "5276m",
+          "available_memory": "12012919681",
+          "resource_commitments": {
+            "cpu_cores": 2.7241,
+            "memory_gib": 4.8121
+          },
+          "window": {
+            "cpu": [
+              0.490549,
+              0.494903,
+              0.506294,
+              0.55519,
+              0.509506,
+              0.527962,
+              0.586671,
+              0.528729,
+              0.567011,
+              0.508521,
+              0.534008,
+              0.507947
+            ],
+            "ram": [
+              0.383939,
+              0.413422,
+              0.349231,
+              0.403275,
+              0.398358,
+              0.377561,
+              0.356263,
+              0.394218,
+              0.379177,
+              0.398231,
+              0.392961,
+              0.432459
+            ]
+          },
+          "health": 0.835933,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-NE:worker-profile-0"
+        }
+      ],
+      "eligible_worker_count": 4,
+      "profile_count": 2
+    },
+    "IN-NO": {
+      "carbon_group": "GREEN",
+      "provenance": "SIMULATED",
+      "workers": [
+        {
+          "name": "sim-in-no-worker-1",
+          "site_id": "IN-NO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "8Gi"
+          },
+          "available_cpu": "5137m",
+          "available_memory": "7122712887",
+          "resource_commitments": {
+            "cpu_cores": 2.8632,
+            "memory_gib": 1.3665
+          },
+          "window": {
+            "cpu": [
+              0.458284,
+              0.497009,
+              0.404187,
+              0.423402,
+              0.413363,
+              0.43215,
+              0.39761,
+              0.468024,
+              0.438016,
+              0.394315,
+              0.410248,
+              0.456767
+            ],
+            "ram": [
+              0.39196,
+              0.420925,
+              0.443854,
+              0.381367,
+              0.346269,
+              0.317706,
+              0.3777,
+              0.350683,
+              0.360623,
+              0.355705,
+              0.367487,
+              0.397657
+            ]
+          },
+          "health": 0.944311,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-NO:worker-profile-0"
+        },
+        {
+          "name": "sim-in-no-worker-2",
+          "site_id": "IN-NO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "8Gi"
+          },
+          "available_cpu": "4584m",
+          "available_memory": "6835115145",
+          "resource_commitments": {
+            "cpu_cores": 3.4161,
+            "memory_gib": 1.6343
+          },
+          "window": {
+            "cpu": [
+              0.580392,
+              0.632446,
+              0.575128,
+              0.604964,
+              0.553093,
+              0.529095,
+              0.536789,
+              0.545185,
+              0.645065,
+              0.54182,
+              0.599915,
+              0.538966
+            ],
+            "ram": [
+              0.361716,
+              0.34805,
+              0.334511,
+              0.337408,
+              0.322057,
+              0.349578,
+              0.327052,
+              0.307786,
+              0.306478,
+              0.342741,
+              0.377904,
+              0.342426
+            ]
+          },
+          "health": 0.943117,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-NO:worker-profile-0"
+        },
+        {
+          "name": "sim-in-no-worker-3",
+          "site_id": "IN-NO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "4",
+            "memory": "16Gi"
+          },
+          "available_cpu": "2768m",
+          "available_memory": "7971352510",
+          "resource_commitments": {
+            "cpu_cores": 1.2319,
+            "memory_gib": 8.5761
+          },
+          "window": {
+            "cpu": [
+              0.578169,
+              0.616914,
+              0.569576,
+              0.520306,
+              0.515277,
+              0.620945,
+              0.623491,
+              0.55688,
+              0.549751,
+              0.614313,
+              0.524416,
+              0.531847
+            ],
+            "ram": [
+              0.416434,
+              0.390486,
+              0.400223,
+              0.396265,
+              0.40879,
+              0.435538,
+              0.402615,
+              0.416449,
+              0.349096,
+              0.399133,
+              0.37927,
+              0.36988
+            ]
+          },
+          "health": 0.637901,
+          "health_admitted": false,
+          "profile_id": null,
+          "site_profile_id": null
+        },
+        {
+          "name": "sim-in-no-worker-4",
+          "site_id": "IN-NO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "16",
+            "memory": "32Gi"
+          },
+          "available_cpu": "7877m",
+          "available_memory": "16510129096",
+          "resource_commitments": {
+            "cpu_cores": 8.1233,
+            "memory_gib": 16.6237
+          },
+          "window": {
+            "cpu": [
+              0.208838,
+              0.174794,
+              0.180272,
+              0.226837,
+              0.210574,
+              0.238549,
+              0.186333,
+              0.167382,
+              0.183905,
+              0.200228,
+              0.19792,
+              0.153787
+            ],
+            "ram": [
+              0.235177,
+              0.238621,
+              0.295852,
+              0.279836,
+              0.211584,
+              0.22573,
+              0.196329,
+              0.218147,
+              0.240805,
+              0.263061,
+              0.214688,
+              0.216561
+            ]
+          },
+          "health": 0.652362,
+          "health_admitted": false,
+          "profile_id": null,
+          "site_profile_id": null
+        }
+      ],
+      "eligible_worker_count": 2,
+      "profile_count": 1
+    },
+    "IN-SO": {
+      "carbon_group": "GREEN",
+      "provenance": "SIMULATED",
+      "workers": [
+        {
+          "name": "sim-in-so-worker-1",
+          "site_id": "IN-SO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "16Gi"
+          },
+          "available_cpu": "4376m",
+          "available_memory": "7149067950",
+          "resource_commitments": {
+            "cpu_cores": 3.6241,
+            "memory_gib": 9.3419
+          },
+          "window": {
+            "cpu": [
+              0.491485,
+              0.518876,
+              0.460655,
+              0.470828,
+              0.596699,
+              0.477115,
+              0.483788,
+              0.586467,
+              0.623852,
+              0.48117,
+              0.509286,
+              0.534129
+            ],
+            "ram": [
+              0.46964,
+              0.401752,
+              0.420291,
+              0.445856,
+              0.437292,
+              0.417019,
+              0.423077,
+              0.392051,
+              0.420469,
+              0.419763,
+              0.432227,
+              0.41254
+            ]
+          },
+          "health": 0.810103,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-SO:worker-profile-0"
+        },
+        {
+          "name": "sim-in-so-worker-2",
+          "site_id": "IN-SO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "32Gi"
+          },
+          "available_cpu": "5225m",
+          "available_memory": "23742732165",
+          "resource_commitments": {
+            "cpu_cores": 2.7745,
+            "memory_gib": 9.8879
+          },
+          "window": {
+            "cpu": [
+              0.427914,
+              0.464246,
+              0.449763,
+              0.526429,
+              0.508236,
+              0.466673,
+              0.426461,
+              0.414234,
+              0.494858,
+              0.462365,
+              0.469973,
+              0.392108
+            ],
+            "ram": [
+              0.759439,
+              0.747614,
+              0.708493,
+              0.724465,
+              0.742846,
+              0.737565,
+              0.728949,
+              0.733666,
+              0.729954,
+              0.740067,
+              0.773041,
+              0.672087
+            ]
+          },
+          "health": 0.719439,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-SO:worker-profile-0"
+        },
+        {
+          "name": "sim-in-so-worker-3",
+          "site_id": "IN-SO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "16",
+            "memory": "16Gi"
+          },
+          "available_cpu": "11468m",
+          "available_memory": "13402287298",
+          "resource_commitments": {
+            "cpu_cores": 4.5317,
+            "memory_gib": 3.5181
+          },
+          "window": {
+            "cpu": [
+              0.494971,
+              0.380829,
+              0.464748,
+              0.423016,
+              0.432368,
+              0.397663,
+              0.422808,
+              0.480016,
+              0.454907,
+              0.495145,
+              0.475724,
+              0.449882
+            ],
+            "ram": [
+              0.472914,
+              0.440291,
+              0.450016,
+              0.421902,
+              0.43098,
+              0.41188,
+              0.454055,
+              0.399858,
+              0.448875,
+              0.42455,
+              0.458597,
+              0.448088
+            ]
+          },
+          "health": 0.869315,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-SO:worker-profile-0"
+        },
+        {
+          "name": "sim-in-so-worker-4",
+          "site_id": "IN-SO",
+          "carbon_group": "GREEN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "8Gi"
+          },
+          "available_cpu": "3056m",
+          "available_memory": "6711281837",
+          "resource_commitments": {
+            "cpu_cores": 4.9438,
+            "memory_gib": 1.7496
+          },
+          "window": {
+            "cpu": [
+              0.824109,
+              0.79353,
+              0.746754,
+              0.735736,
+              0.772364,
+              0.728637,
+              0.747726,
+              0.782137,
+              0.811652,
+              0.792523,
+              0.691021,
+              0.781869
+            ],
+            "ram": [
+              0.688393,
+              0.69694,
+              0.726998,
+              0.635011,
+              0.671815,
+              0.701365,
+              0.647053,
+              0.723491,
+              0.695801,
+              0.707757,
+              0.672319,
+              0.706936
+            ]
+          },
+          "health": 0.696801,
+          "health_admitted": false,
+          "profile_id": null,
+          "site_profile_id": null
+        }
+      ],
+      "eligible_worker_count": 3,
+      "profile_count": 1
+    },
+    "IN-EA": {
+      "carbon_group": "BROWN",
+      "provenance": "SIMULATED",
+      "workers": [
+        {
+          "name": "sim-in-ea-worker-1",
+          "site_id": "IN-EA",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "16",
+            "memory": "32Gi"
+          },
+          "available_cpu": "7500m",
+          "available_memory": "24558022718",
+          "resource_commitments": {
+            "cpu_cores": 8.5003,
+            "memory_gib": 9.1286
+          },
+          "window": {
+            "cpu": [
+              0.349596,
+              0.368353,
+              0.389928,
+              0.317886,
+              0.350559,
+              0.406785,
+              0.328909,
+              0.326156,
+              0.362015,
+              0.384488,
+              0.355334,
+              0.401448
+            ],
+            "ram": [
+              0.382095,
+              0.38172,
+              0.374528,
+              0.418866,
+              0.355546,
+              0.310587,
+              0.400781,
+              0.349232,
+              0.363372,
+              0.393414,
+              0.320618,
+              0.329384
+            ]
+          },
+          "health": 0.751761,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-EA:worker-profile-0"
+        },
+        {
+          "name": "sim-in-ea-worker-2",
+          "site_id": "IN-EA",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "4",
+            "memory": "16Gi"
+          },
+          "available_cpu": "2796m",
+          "available_memory": "6713532997",
+          "resource_commitments": {
+            "cpu_cores": 1.2039,
+            "memory_gib": 9.7475
+          },
+          "window": {
+            "cpu": [
+              0.566052,
+              0.648808,
+              0.630394,
+              0.662984,
+              0.671474,
+              0.651744,
+              0.67351,
+              0.654928,
+              0.665458,
+              0.622242,
+              0.640619,
+              0.653793
+            ],
+            "ram": [
+              0.244607,
+              0.214251,
+              0.237123,
+              0.217448,
+              0.221156,
+              0.244832,
+              0.174268,
+              0.191682,
+              0.18704,
+              0.165754,
+              0.207138,
+              0.24283
+            ]
+          },
+          "health": 0.95823,
+          "health_admitted": true,
+          "profile_id": "worker-profile-1",
+          "site_profile_id": "IN-EA:worker-profile-1"
+        },
+        {
+          "name": "sim-in-ea-worker-3",
+          "site_id": "IN-EA",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "4",
+            "memory": "32Gi"
+          },
+          "available_cpu": "2004m",
+          "available_memory": "14809387077",
+          "resource_commitments": {
+            "cpu_cores": 1.9962,
+            "memory_gib": 18.2077
+          },
+          "window": {
+            "cpu": [
+              0.175481,
+              0.13133,
+              0.098797,
+              0.107302,
+              0.076287,
+              0.097021,
+              0.115575,
+              0.156231,
+              0.188333,
+              0.07973,
+              0.141855,
+              0.091687
+            ],
+            "ram": [
+              0.297061,
+              0.281917,
+              0.239421,
+              0.308401,
+              0.270069,
+              0.271847,
+              0.25845,
+              0.268837,
+              0.295891,
+              0.280463,
+              0.293411,
+              0.294242
+            ]
+          },
+          "health": 0.966251,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-EA:worker-profile-0"
+        },
+        {
+          "name": "sim-in-ea-worker-4",
+          "site_id": "IN-EA",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "8Gi"
+          },
+          "available_cpu": "4488m",
+          "available_memory": "4295929606",
+          "resource_commitments": {
+            "cpu_cores": 3.5121,
+            "memory_gib": 3.9991
+          },
+          "window": {
+            "cpu": [
+              0.567881,
+              0.549873,
+              0.56667,
+              0.622749,
+              0.627158,
+              0.556892,
+              0.56007,
+              0.592132,
+              0.524865,
+              0.566121,
+              0.553558,
+              0.56545
+            ],
+            "ram": [
+              0.759364,
+              0.740459,
+              0.728374,
+              0.752264,
+              0.768731,
+              0.772868,
+              0.828629,
+              0.807848,
+              0.756146,
+              0.788891,
+              0.770021,
+              0.773089
+            ]
+          },
+          "health": 0.837071,
+          "health_admitted": true,
+          "profile_id": "worker-profile-1",
+          "site_profile_id": "IN-EA:worker-profile-1"
+        }
+      ],
+      "eligible_worker_count": 4,
+      "profile_count": 2
+    },
+    "IN-WE": {
+      "carbon_group": "BROWN",
+      "provenance": "SIMULATED",
+      "workers": [
+        {
+          "name": "sim-in-we-worker-1",
+          "site_id": "IN-WE",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "8Gi"
+          },
+          "available_cpu": "3650m",
+          "available_memory": "4942887234",
+          "resource_commitments": {
+            "cpu_cores": 4.3497,
+            "memory_gib": 3.3966
+          },
+          "window": {
+            "cpu": [
+              0.492911,
+              0.409801,
+              0.452155,
+              0.405196,
+              0.42232,
+              0.400005,
+              0.396028,
+              0.374711,
+              0.417053,
+              0.372189,
+              0.425288,
+              0.439978
+            ],
+            "ram": [
+              0.578592,
+              0.562272,
+              0.580778,
+              0.561712,
+              0.592817,
+              0.523643,
+              0.561038,
+              0.519658,
+              0.532052,
+              0.603525,
+              0.591808,
+              0.551441
+            ]
+          },
+          "health": 0.602656,
+          "health_admitted": false,
+          "profile_id": null,
+          "site_profile_id": null
+        },
+        {
+          "name": "sim-in-we-worker-2",
+          "site_id": "IN-WE",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "16Gi"
+          },
+          "available_cpu": "2966m",
+          "available_memory": "6051914098",
+          "resource_commitments": {
+            "cpu_cores": 5.0337,
+            "memory_gib": 10.3637
+          },
+          "window": {
+            "cpu": [
+              0.656751,
+              0.58584,
+              0.630067,
+              0.643955,
+              0.63746,
+              0.668152,
+              0.652536,
+              0.663865,
+              0.61638,
+              0.671897,
+              0.697486,
+              0.606518
+            ],
+            "ram": [
+              0.336152,
+              0.391739,
+              0.353561,
+              0.39344,
+              0.347281,
+              0.39472,
+              0.361631,
+              0.3648,
+              0.397462,
+              0.3493,
+              0.334816,
+              0.34713
+            ]
+          },
+          "health": 0.569646,
+          "health_admitted": false,
+          "profile_id": null,
+          "site_profile_id": null
+        },
+        {
+          "name": "sim-in-we-worker-3",
+          "site_id": "IN-WE",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "8",
+            "memory": "8Gi"
+          },
+          "available_cpu": "5632m",
+          "available_memory": "5196061990",
+          "resource_commitments": {
+            "cpu_cores": 2.3682,
+            "memory_gib": 3.1608
+          },
+          "window": {
+            "cpu": [
+              0.482982,
+              0.451485,
+              0.481594,
+              0.51918,
+              0.504239,
+              0.501643,
+              0.50494,
+              0.51763,
+              0.475213,
+              0.535251,
+              0.533705,
+              0.523988
+            ],
+            "ram": [
+              0.494418,
+              0.487915,
+              0.531381,
+              0.478327,
+              0.472827,
+              0.461666,
+              0.454698,
+              0.449392,
+              0.458284,
+              0.478737,
+              0.488862,
+              0.481783
+            ]
+          },
+          "health": 0.628103,
+          "health_admitted": false,
+          "profile_id": null,
+          "site_profile_id": null
+        },
+        {
+          "name": "sim-in-we-worker-4",
+          "site_id": "IN-WE",
+          "carbon_group": "BROWN",
+          "provenance": "SIMULATED",
+          "allocatable": {
+            "cpu": "4",
+            "memory": "16Gi"
+          },
+          "available_cpu": "3017m",
+          "available_memory": "14389659727",
+          "resource_commitments": {
+            "cpu_cores": 0.9832,
+            "memory_gib": 2.5986
+          },
+          "window": {
+            "cpu": [
+              0.755801,
+              0.698538,
+              0.746843,
+              0.758394,
+              0.717733,
+              0.755867,
+              0.698304,
+              0.795989,
+              0.792901,
+              0.740384,
+              0.761943,
+              0.664875
+            ],
+            "ram": [
+              0.42139,
+              0.442954,
+              0.423496,
+              0.468159,
+              0.500231,
+              0.420884,
+              0.429362,
+              0.456185,
+              0.490577,
+              0.41974,
+              0.456525,
+              0.495831
+            ]
+          },
+          "health": 0.879993,
+          "health_admitted": true,
+          "profile_id": "worker-profile-0",
+          "site_profile_id": "IN-WE:worker-profile-0"
+        }
+      ],
+      "eligible_worker_count": 1,
+      "profile_count": 1
+    }
+  }
+}

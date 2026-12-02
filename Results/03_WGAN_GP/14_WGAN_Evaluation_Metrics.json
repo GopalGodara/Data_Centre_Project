@@ -1,0 +1,65 @@
+{
+  "method": {
+    "kl_divergence": "D_KL(P_real||P_fake) histogram density est., 50 bins, union edges",
+    "mse": "MSE of per-region diurnal mean profiles in normalised [-1,1] space",
+    "autocorr_mse": "MSE of mean autocorr vectors (lags 1-23) real vs synthetic"
+  },
+  "metrics": {
+    "per_region": {
+      "IN-EA": {
+        "kl_divergence": 3.6642594612122315,
+        "mse_diurnal_profile": 0.04285019636154175,
+        "autocorr_mse": 0.01995844355110147,
+        "n_real": 292,
+        "n_synthetic": 200
+      },
+      "IN-NE": {
+        "kl_divergence": 7.791733608637299,
+        "mse_diurnal_profile": 0.0650220438838005,
+        "autocorr_mse": 0.02727144143192243,
+        "n_real": 292,
+        "n_synthetic": 200
+      },
+      "IN-NO": {
+        "kl_divergence": 1.516898484171449,
+        "mse_diurnal_profile": 0.03045087307691574,
+        "autocorr_mse": 0.0013665353066178805,
+        "n_real": 292,
+        "n_synthetic": 200
+      },
+      "IN-SO": {
+        "kl_divergence": 1.4596155651793987,
+        "mse_diurnal_profile": 0.026534413918852806,
+        "autocorr_mse": 0.00404953816954971,
+        "n_real": 292,
+        "n_synthetic": 200
+      },
+      "IN-WE": {
+        "kl_divergence": 0.8424518798163584,
+        "mse_diurnal_profile": 0.047346293926239014,
+        "autocorr_mse": 0.0026354179737986703,
+        "n_real": 292,
+        "n_synthetic": 200
+      }
+    },
+    "global": {
+      "kl_divergence": 0.7815267566568794,
+      "mse_diurnal_profile": 0.04061642661690712,
+      "autocorr_mse": 0.007818012654461658
+    }
+  },
+  "validation_report": {
+    "n_nan_norm": 0,
+    "n_inf_norm": 0,
+    "n_nan_phys": 0,
+    "n_inf_phys": 0,
+    "n_negative": 0,
+    "n_above_1200": 0,
+    "phys_min": 181.9927215576172,
+    "phys_max": 707.966796875,
+    "phys_mean": 443.9084167480469,
+    "phys_std": 137.71798706054688,
+    "mean_lag1_autocorr": 0.608211157434897,
+    "n_flat_trajectories": 0
+  }
+}

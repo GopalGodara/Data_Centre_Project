@@ -1,0 +1,6 @@
+Testing CarbonRoutingEnv with Contract Zones...
+OK Env Initialized. State shape: (6,)
+Sample State: [0.47023332 0.64495    0.49808666 0.66872    0.43887845 1.        ]
+OK Step. Action 0 (Green). Reward: -0.4702
+Next State: [0.49808666 0.66872    0.51079667 0.67669    0.09417735 1.        ]
+OK Correctly rejected non-list input: green_zone and brown_zone must be LISTS of strings. Got green=<class 'str'>, brown=<class 'list'>. Use output from cluster_zones().

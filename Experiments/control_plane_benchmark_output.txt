@@ -1,0 +1,101 @@
+/Users/gopalgodara/Data_Centre_Project/environment/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+===== CONTROL-PLANE COMPONENT BENCHMARK =====
+Repeats: 10
+Read-only operations; no pod scheduling or binding.
+
+===== KUBERNETES API READS =====
+  Run 1: 24.486 ms
+  Run 2: 9.108 ms
+  Run 3: 9.645 ms
+  Run 4: 7.786 ms
+  Run 5: 7.749 ms
+  Run 6: 8.425 ms
+  Run 7: 7.332 ms
+  Run 8: 7.720 ms
+  Run 9: 9.159 ms
+  Run 10: 6.759 ms
+  SUCCESS: 10/10 | median=8.105 ms | min=6.759 ms | max=24.486 ms
+  Run 1: 92.753 ms
+  Run 2: 74.851 ms
+  Run 3: 72.841 ms
+  Run 4: 69.976 ms
+  Run 5: 86.083 ms
+  Run 6: 68.486 ms
+  Run 7: 64.361 ms
+  Run 8: 67.250 ms
+  Run 9: 78.441 ms
+  Run 10: 63.846 ms
+  SUCCESS: 10/10 | median=71.408 ms | min=63.846 ms | max=92.753 ms
+
+===== ELIGIBLE WORKER DISCOVERY =====
+Ready schedulable workers found: 2
+
+===== PROMETHEUS TELEMETRY =====
+
+===== POD SNAPSHOT LOAD SCALING =====
+Synthetic in-memory Pods; no Kubernetes writes.
+50% bound Running / 50% unbound Pending.
+Resource requests: 10m CPU / 8Mi memory per Pod.
+
+Snapshot size: 10
+  Bound Running Pods: 5 | Unbound Pending Pods: 5
+  Median: 0.052 ms | P95: 0.077 ms | P99: 0.092 ms
+  Min: 0.051 ms | Max: 0.096 ms
+  Candidate snapshots: 2 | Resource-fit workers: 2 | Pending queue count: 5
+
+Snapshot size: 100
+  Bound Running Pods: 50 | Unbound Pending Pods: 50
+  Median: 0.458 ms | P95: 0.607 ms | P99: 0.658 ms
+  Min: 0.371 ms | Max: 0.671 ms
+  Candidate snapshots: 2 | Resource-fit workers: 2 | Pending queue count: 50
+
+Snapshot size: 500
+  Bound Running Pods: 250 | Unbound Pending Pods: 250
+  Median: 1.624 ms | P95: 1.960 ms | P99: 2.021 ms
+  Min: 1.607 ms | Max: 2.036 ms
+  Candidate snapshots: 2 | Resource-fit workers: 2 | Pending queue count: 250
+
+Snapshot size: 1000
+  Bound Running Pods: 500 | Unbound Pending Pods: 500
+  Median: 3.326 ms | P95: 4.480 ms | P99: 4.691 ms
+  Min: 3.228 ms | Max: 4.743 ms
+  Candidate snapshots: 2 | Resource-fit workers: 2 | Pending queue count: 500
+
+Worker: minikube-m02
+  Run 1: 38.576 ms
+  Run 2: 23.275 ms
+  Run 3: 19.550 ms
+  Run 4: 15.723 ms
+  Run 5: 14.720 ms
+  Run 6: 14.966 ms
+  Run 7: 14.633 ms
+  Run 8: 12.601 ms
+  Run 9: 18.203 ms
+  Run 10: 13.011 ms
+  SUCCESS: 10/10 | median=15.344 ms | min=12.601 ms | max=38.576 ms
+
+Worker: minikube-m03
+  Run 1: 18.447 ms
+  Run 2: 11.668 ms
+  Run 3: 12.493 ms
+  Run 4: 12.510 ms
+  Run 5: 17.105 ms
+  Run 6: 49.400 ms
+  Run 7: 53.998 ms
+  Run 8: 52.068 ms
+  Run 9: 45.307 ms
+  Run 10: 44.687 ms
+  SUCCESS: 10/10 | median=31.567 ms | min=11.668 ms | max=53.998 ms
+
+===== POSTGRES TRANSFER ESTIMATION =====
+Test pair: IN-NE -> IN-EA; data size: 10,000,000 bytes
+This tests the database-backed estimator; its provenance must be checked separately.
+  Run 1: FAILED after 72.028 ms: Snapshot is stale or future-dated: age=107207.1s
+  Run 2: FAILED after 26.748 ms: Snapshot is stale or future-dated: age=107207.1s
+  Failures: 2
+
+===== BENCHMARK COMPLETE =====
+Kubernetes API calls used an explicit 3s connect / 10s read timeout for safety.
+The benchmark's 3s connect / 10s read timeout matches KUBERNETES_API_TIMEOUT in Serving/scheduler_main.py.
+The scheduler watch separately uses a 30s server timeout and a 3s connect / 35s read timeout.

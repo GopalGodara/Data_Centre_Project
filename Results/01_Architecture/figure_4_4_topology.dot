@@ -1,0 +1,100 @@
+
+digraph FiveSiteNetwork {
+
+    graph [
+        layout=circo,
+        bgcolor="white",
+        label="SIMULATED FIVE-SITE NETWORK TOPOLOGY",
+        labelloc="t",
+        fontsize=24,
+        fontname="Arial Bold",
+        pad=0.5,
+        overlap=false,
+        splines=true,
+        outputorder=edgesfirst
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Arial Bold",
+        fontsize=13,
+        width=1.8,
+        height=0.85,
+        penwidth=2
+    ];
+
+    edge [
+        dir=both,
+        color="#718096",
+        penwidth=1.5,
+        arrowsize=0.7
+    ];
+
+    // GREEN CARBON REGION
+    IN_NE [
+        label="IN-NE\nGREEN SITE",
+        fillcolor="#DDF3E4",
+        color="#218653",
+        fontcolor="#14532D"
+    ];
+
+    IN_NO [
+        label="IN-NO\nGREEN SITE",
+        fillcolor="#DDF3E4",
+        color="#218653",
+        fontcolor="#14532D"
+    ];
+
+    IN_SO [
+        label="IN-SO\nGREEN SITE",
+        fillcolor="#DDF3E4",
+        color="#218653",
+        fontcolor="#14532D"
+    ];
+
+    // BROWN CARBON REGION
+    IN_EA [
+        label="IN-EA\nBROWN SITE",
+        fillcolor="#FCE7D6",
+        color="#C46A24",
+        fontcolor="#78350F"
+    ];
+
+    IN_WE [
+        label="IN-WE\nBROWN SITE",
+        fillcolor="#FCE7D6",
+        color="#C46A24",
+        fontcolor="#78350F"
+    ];
+
+    // TEN BIDIRECTIONAL PAIRS = TWENTY DIRECTED LINKS
+    IN_NE -> IN_NO;
+    IN_NE -> IN_SO;
+    IN_NE -> IN_EA;
+    IN_NE -> IN_WE;
+
+    IN_NO -> IN_SO;
+    IN_NO -> IN_EA;
+    IN_NO -> IN_WE;
+
+    IN_SO -> IN_EA;
+    IN_SO -> IN_WE;
+
+    IN_EA -> IN_WE;
+
+    // EXPLANATORY FOOTER
+    legend [
+        shape=note,
+        label="3 GREEN SITES  |  2 BROWN SITES\n10 BIDIRECTIONAL PAIRS  |  20 DIRECTED LINKS\nSIMULATED NETWORK — NOT A PHYSICAL DEPLOYMENT",
+        style=filled,
+        fillcolor="#F1F5F9",
+        color="#94A3B8",
+        fontname="Arial",
+        fontsize=11,
+        width=5.0
+    ];
+
+    // Keep the explanatory footer outside the circular topology
+    { rank=sink; legend; }
+}

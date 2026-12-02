@@ -1,0 +1,18 @@
+{
+  "selected_epoch": 131,
+  "validation_offline_metrics": {
+    "loss": 0.7966090440750122,
+    "td_loss": 0.0418432243168354,
+    "conservative_gap": 0.7547658085823059,
+    "q_logged_mean": -0.5570706129074097,
+    "td_target_mean": -0.5584133863449097
+  },
+  "heldout_test_offline_metrics": {
+    "loss": 0.8507547378540039,
+    "td_loss": 0.05729606747627258,
+    "conservative_gap": 0.7934586405754089,
+    "q_logged_mean": -0.594191312789917,
+    "td_target_mean": -0.562660276889801
+  },
+  "interpretation": "Offline losses only; not evidence of live or physical multi-site performance."
+}
